@@ -1,5 +1,5 @@
 ## Summation Algorithm
-We used the summation algorithm from PotNet.
+We used the summation algorithm from [PotNet](https://github.com/divelab/AIRS/tree/main/OpenMat/PotNet).
 ```
 cd functions/gsl/lib
 ```
