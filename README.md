@@ -55,10 +55,6 @@ python main.py --config configs/efcgnn.yaml
 ```
 python main.py --config configs/efcgnn.yaml  --checkpoint output/checkpoint/xxx --testing
 ```
-We provide pretrained models for the tasks of formation energy and Ehull on the JARVIS dataset.
-```
-output/checkpoint/
-```
 ## Reminder
 If you encounter any issues with ```pandarallel```, please comment out lines ```23, 28, 279, and 339``` in ```data.py```,
 and use lines ```280 and 340``` for data processing instead.
