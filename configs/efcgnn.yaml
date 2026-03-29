@@ -1,0 +1,60 @@
+process_dir: processed  # directory for torch geometric processed dataset
+cache_dir: cache  # directory for infinite summation processed files
+checkpoint_dir: checkpoint  # directory for checkpoints
+
+dataset: dft_3d
+# JARVIS dataset: dft_3d
+# MP dataset: megnet
+target: formation_energy_peratom
+# JARVIS dataset entries: formation_energy_peratom, mbj_bandgap, optb88vdw_bandgap, optb88vdw_total_energy, ehull
+# MP dataset entries: e_form, gap pbe, shear modulus,  bulk modulus
+# If using custom dataset, please set this to the corresponding entry name, e.g., target
+
+atom_features: cgcnn
+
+epochs: 500
+batch_size: 64
+
+
+num_workers: 8
+weight_decay: 1e-5
+learning_rate: 1e-3
+
+
+criterion: l1
+optimizer: adamw
+scheduler: onecycle
+
+
+pin_memory: True
+write_checkpoint: True
+write_predictions: True
+store_outputs: True
+progress: True
+log_tensorboard: False
+
+
+normalize: False  # scaling the targets by their mean and std
+infinite: True  # use infinite summation or not
+cutoff: 4.0  # local graph cutoff
+max_neighbors: 16
+infinite_funcs: ["zeta", "zeta", "exp"]
+infinite_params: [0.5, 3.0, 3.0]  # Coulomb, London dispersion, Pauli
+R: 3  # half of the grid length
+
+model:
+  name: efcgnn
+  conv_layers: 3
+  geometric: True
+  potential: True
+  update_edge: True
+  rbf: False
+  e_update_function: grit # grit, megnet, alignn
+
+#EFGCNN : Total trainable parameter number 3331841
+#EFCGNN-M : Total trainable parameter number 4108289
+#EFCGNN-A : Total trainable parameter number 4112129
+#EFCGNN without e_update : Total trainable parameter number 2924801
+#RBF : Total trainable parameter number 3149569
+#RBF without e_update : Total trainable parameter number 2742529
+
